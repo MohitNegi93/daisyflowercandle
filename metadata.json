@@ -1,0 +1,6 @@
+{
+  "name": "Smooth Scroll Experience",
+  "description": "A GSAP, ScrollTrigger, and Lenis smooth scrolling experience with cinematic video galleries and falling botanical daisy petals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

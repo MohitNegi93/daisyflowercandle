@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Prevent uncaught errors when external or environment-injected scripts
+      // attempt to wrap or set window.fetch in restricted iframe sandboxes.
+      (function() {
+        try {
+          var currentFetch = window.fetch;
+          
+          // Getter and setter functions to store and retrieve the fetch reference
+          var getter = function() {
+            return currentFetch;
+          };
+          var setter = function(val) {
+            currentFetch = val;
+          };
+
+          // Define on window directly
+          try {
+            Object.defineProperty(window, 'fetch', {
+              get: getter,
+              set: setter,
+              configurable: true,
+              enumerable: true
+            });
+          } catch (e) {
+            // If direct definition fails, try writing directly or logging
+            try {
+              window.fetch = currentFetch;
+            } catch (innerErr) {}
+          }
+
+          // Define on Window.prototype to intercept lookups on the prototype chain
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', {
+                get: getter,
+                set: setter,
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e) {}
+          }
+        } catch (globalError) {
+          console.warn('Fetch override setup encountered an issue:', globalError);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
